@@ -1,7 +1,7 @@
 # Congestion pricing and ride-hail in the Manhattan CBD
 
-_Candidate report, run `20261102T191958Z` (2026-11-02T19:20:56+00:00), git `f963ce98`,
-data 2023-01-01 to 2026-09-30 (45 months)._
+_Candidate report, run `20261207T224036Z` (2026-12-07T22:41:31+00:00), git `ff9b1744`,
+data 2023-01-01 to 2026-10-31 (46 months)._
 
 **Headline.** Relative to the synthetic control, CBD pickups from 2025-01-05 to 2026-01-03 show: trips -4.2% [-13.3, +4.9]; mean wait (s) -1.5% [-4.2, +1.2]; mean base fare ($) +2.0% [-0.5, +4.5] (percent of counterfactual, 95% placebo intervals).
 
@@ -18,7 +18,7 @@ anticipation period rather than as clean "before" weeks.
 ## Data
 
 TLC High Volume For-Hire Vehicle trip records, every trip, 2023-01-01 to
-2026-09-30. The pipeline streams each monthly file, validates it (schema, row
+2026-10-31. The pipeline streams each monthly file, validates it (schema, row
 counts, null rates, timestamps, money, zones, licence codes) and reduces it to a pickup
 zone by hour by company panel; the analyses here start from that panel. Outcomes are
 daily or weekly ratios of sums, so every number is consistent with every other.
@@ -102,18 +102,18 @@ Effects on the CBD as a percent of the counterfactual, donor-adjusted, 95% inter
 
 | Outcome | Control group | Anticipation | Post | Pre-trend p |
 |---|---|---|---|---|
-| trips | manhattan north | -0.079 [-0.096, -0.062] log pts | -0.062 [-0.090, -0.033] log pts | 0.00 |
-| mean wait (s) | manhattan north | -3.004 [-9.234, +3.227] | -22.947 [-30.036, -15.858] | 0.00 |
-| mean base fare ($) | manhattan north | +2.686 [+1.959, +3.413] | +2.919 [+2.160, +3.677] | 0.00 |
-| mean driver pay ($) | manhattan north | +1.175 [+0.835, +1.515] | +0.891 [+0.577, +1.205] | 0.00 |
+| trips | manhattan north | -0.079 [-0.096, -0.062] log pts | -0.061 [-0.090, -0.033] log pts | 0.00 |
+| mean wait (s) | manhattan north | -3.004 [-9.234, +3.227] | -23.206 [-30.451, -15.962] | 0.00 |
+| mean base fare ($) | manhattan north | +2.686 [+1.959, +3.413] | +3.053 [+2.271, +3.836] | 0.00 |
+| mean driver pay ($) | manhattan north | +1.175 [+0.835, +1.515] | +0.965 [+0.636, +1.293] | 0.00 |
 | tip rate | manhattan north | +0.001 [+0.000, +0.001] | -0.000 [-0.001, +0.000] | 0.00 |
-| shared-request share | manhattan north | -0.006 [-0.008, -0.003] | +0.001 [-0.001, +0.004] | 0.00 |
-| trips | inner bk queens | -0.094 [-0.120, -0.069] log pts | -0.159 [-0.185, -0.134] log pts | 0.00 |
-| mean wait (s) | inner bk queens | +3.832 [-3.573, +11.237] | -20.352 [-24.018, -16.687] | 0.00 |
-| mean base fare ($) | inner bk queens | +3.853 [+3.292, +4.414] | +3.515 [+2.981, +4.048] | 0.00 |
-| mean driver pay ($) | inner bk queens | +1.929 [+1.637, +2.221] | +1.332 [+1.110, +1.554] | 0.00 |
+| shared-request share | manhattan north | -0.006 [-0.008, -0.003] | +0.002 [-0.001, +0.004] | 0.00 |
+| trips | inner bk queens | -0.094 [-0.120, -0.069] log pts | -0.161 [-0.187, -0.135] log pts | 0.00 |
+| mean wait (s) | inner bk queens | +3.832 [-3.573, +11.237] | -19.868 [-23.556, -16.181] | 0.00 |
+| mean base fare ($) | inner bk queens | +3.853 [+3.292, +4.414] | +3.611 [+3.059, +4.163] | 0.00 |
+| mean driver pay ($) | inner bk queens | +1.929 [+1.637, +2.221] | +1.401 [+1.171, +1.631] | 0.00 |
 | tip rate | inner bk queens | +0.001 [+0.000, +0.002] | +0.000 [-0.000, +0.001] | 0.00 |
-| shared-request share | inner bk queens | -0.009 [-0.010, -0.007] | -0.002 [-0.004, -0.001] | 0.00 |
+| shared-request share | inner bk queens | -0.009 [-0.010, -0.007] | -0.002 [-0.004, -0.000] | 0.00 |
 
 ![Event study, Manhattan north control](figures/event_study_manhattan_north.png)
 
@@ -275,12 +275,12 @@ higher share means the clustered standard errors understate the noise for that o
 | fake date | tip rate | manhattan north | 3 | -0.000 | 0.000 | 0% |
 | fake date | shared-request share | inner bk queens | 3 | -0.002 | 0.003 | 67% |
 | fake date | shared-request share | manhattan north | 3 | -0.002 | 0.003 | 100% |
-| fake zones | trips | inner bk queens | 20 | -0.003 | 0.050 | 5% |
-| fake zones | trips | manhattan north | 20 | -0.006 | 0.047 | 5% |
-| fake zones | mean wait (s) | inner bk queens | 20 | -0.615 | 5.234 | 0% |
-| fake zones | mean wait (s) | manhattan north | 20 | +0.036 | 15.600 | 5% |
-| fake zones | mean base fare ($) | inner bk queens | 20 | +0.120 | 0.505 | 0% |
-| fake zones | mean base fare ($) | manhattan north | 20 | -0.036 | 1.032 | 0% |
+| fake zones | trips | inner bk queens | 20 | -0.002 | 0.053 | 5% |
+| fake zones | trips | manhattan north | 20 | -0.006 | 0.048 | 5% |
+| fake zones | mean wait (s) | inner bk queens | 20 | -0.561 | 5.169 | 0% |
+| fake zones | mean wait (s) | manhattan north | 20 | +0.071 | 15.802 | 5% |
+| fake zones | mean base fare ($) | inner bk queens | 20 | +0.123 | 0.528 | 0% |
+| fake zones | mean base fare ($) | manhattan north | 20 | -0.039 | 1.063 | 0% |
 
 ## Limitations
 
@@ -358,16 +358,17 @@ higher share means the clustered standard errors understate the noise for that o
 | 2026-07 | warn | 20,921,249 | null_rate_band:on_scene_datetime |
 | 2026-08 | warn | 20,493,480 | null_rate_band:on_scene_datetime |
 | 2026-09 | warn | 20,987,681 | null_rate_band:on_scene_datetime |
+| 2026-10 | warn | 22,711,570 | null_rate_band:on_scene_datetime |
 
 ### What changed since the last approved release
 
-Last approved run `20261028T032834Z` covered data to 2026-08-31; this run covers data to 2026-09-30.
+Last approved run `20261102T191958Z` covered data to 2026-09-30; this run covers data to 2026-10-31.
 
 | Outcome | Design | Last approved | This run | Change (pp) |
 |---|---|---|---|---|
 | trips | prior year | -4.6% [-5.2, -3.9] | -4.6% [-5.2, -3.9] | +0.0 |
 | trips | pre-window | -4.8% [-6.7, -2.8] | -4.8% [-6.7, -2.8] | +0.0 |
-| trips | synthetic control | -5.6% [-15.9, +4.6] | -4.2% [-13.3, +4.9] | +1.5 |
+| trips | synthetic control | -4.2% [-13.3, +4.9] | -4.2% [-13.3, +4.9] | +0.0 |
 | mean wait (s) | prior year | -5.0% [-6.0, -4.1] | -5.0% [-6.0, -4.1] | +0.0 |
 | mean wait (s) | pre-window | -5.4% [-7.2, -3.6] | -5.4% [-7.2, -3.6] | +0.0 |
 | mean wait (s) | synthetic control | -1.5% [-4.2, +1.2] | -1.5% [-4.2, +1.2] | +0.0 |
@@ -381,14 +382,14 @@ Last approved run `20261028T032834Z` covered data to 2026-08-31; this run covers
 | shared-request share | prior year | -15.4% [-20.3, -10.3] | -15.4% [-20.3, -10.3] | +0.0 |
 | shared-request share | pre-window | -15.4% [-18.5, -11.9] | -15.4% [-18.5, -11.9] | +0.0 |
 
-New months since the last approved release: 2026-09.
+New months since the last approved release: 2026-10.
 
 ### Run record
 
 | Field | Value |
 |---|---|
-| Run id | `20261102T191958Z` |
-| Git SHA | `f963ce98a7aee69199397ed2ebd921eb59e3a8b7` |
-| Manifest hash | `cd93b075aadd513e866bd2f9025a405a6af12f8b0e2bafbabbba015ff3950c22` |
+| Run id | `20261207T224036Z` |
+| Git SHA | `ff9b17442ee50da7cb66ce6a176bd06d6ec712e7` |
+| Manifest hash | `ad0fa1a3f8444e47531a0933db4b5faffeca52b0a08d6a32a7ff8df877518879` |
 | Package version | 0.1.0 |
-| Analysis wall time | 58.7 s |
+| Analysis wall time | 55.9 s |
