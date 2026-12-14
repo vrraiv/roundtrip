@@ -13,7 +13,7 @@ with the owner's notes and the charts.
 
 ## Headline results
 
-The latest approved release (2026-09, approved with notes) covers the first year of
+The latest approved release (2026-09, approved) covers the first year of
 congestion pricing, from January 5, 2025 to January 3, 2026. The table below shows the
 estimated effects on the CBD under three comparisons. Each estimate is measured against the
 counterfactual, net of what happened in comparable zones outside the CBD.

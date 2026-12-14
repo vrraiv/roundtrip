@@ -28,6 +28,3 @@ build/
 Thumbs.db
 .vscode/
 .idea/
-
-# Local agent notes
-CLAUDE.md
