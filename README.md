@@ -4,29 +4,29 @@ This project studies the economics of New York's ride-hail market using the city
 trip data. The TLC publishes trip records for high-volume for-hire vehicles, which in
 practice means Uber and Lyft and amounts to 15–20 million trips a month. A pipeline re-runs
 on these records every month and applies causal inference, heterogeneous-effect estimation
-and standard ML to them, and nothing is published until it has passed a human review.
+and standard ML to them. Nothing is published until it has passed owner review.
 
 ![Post-period effects on the CBD under three comparisons](REPORTS/figures/comparisons.png)
 
 The public site at https://roundtrip.vikramrai.com shows the last approved release, along
-with the reviewer's notes and the charts.
+with the owner's notes and the charts.
 
 ## Headline results
 
-The latest approved release (2026-08, approved with notes) covers the first year of
+The latest approved release (2026-09, approved with notes) covers the first year of
 congestion pricing, from January 5, 2025 to January 3, 2026. The table below shows the
 estimated effects on the CBD under three comparisons. Each estimate is measured against the
-counterfactual and is net of what happened in comparable zones outside the CBD.
+counterfactual, net of what happened in comparable zones outside the CBD.
 
-| Outcome | Prior-year comparison | Synthetic control | Pre-window comparison |
-|---|---|---|---|
-| CBD pickups | -4.6% [-5.2, -3.9] | -5.6% [-15.9, +4.6] | -4.8% [-6.7, -2.8] |
-| Mean wait for a car | -5.0% [-6.0, -4.1] | -1.5% [-4.2, +1.2] | -5.4% [-7.2, -3.6] |
-| Mean base fare | +6.1% [+5.6, +6.6] | +2.0% [-0.5, +4.5] | +6.4% [+4.5, +8.5] |
+| Outcome             | Prior-year comparison | Synthetic control   | Pre-window comparison |
+| ------------------- | --------------------- | ------------------- | --------------------- |
+| CBD pickups         | -4.6% [-5.2, -3.9]    | -5.6% [-15.9, +4.6] | -4.8% [-6.7, -2.8]    |
+| Mean wait for a car | -5.0% [-6.0, -4.1]    | -1.5% [-4.2, +1.2]  | -5.4% [-7.2, -3.6]    |
+| Mean base fare      | +6.1% [+5.6, +6.6]    | +2.0% [-0.5, +4.5]  | +6.4% [+4.5, +8.5]    |
 
-The ranges are 95% intervals, and for the synthetic control they are based on placebos and
-are conservative, which is why they are much wider than the other two. All three designs point
-in the same direction, with fewer pickups, shorter waits and higher fares, but the
+The ranges are 95% intervals, and for the synthetic control they are conservative and based on placebos,
+which is why they are much wider than the other two. All three designs point
+in the same direction: fewer pickups, shorter waits and higher fares. But the
 synthetic control cannot rule out the absence of an effect for any of the three outcomes.
 The full report, with diagnostics, placebos and limitations, is in
 [REPORTS/congestion_pricing.md](REPORTS/congestion_pricing.md).
@@ -46,12 +46,12 @@ what notes.
 The project is in phase 2, which covers the event study, the synthetic control, the report
 and the review gate.
 
-| Phase | Scope | State |
-|---|---|---|
-| 1 | Config, ingest, validation suite, zone-hour panel, CI green | done; 44 months in R2 |
-| 2 | Congestion-pricing analyses, diagnostics, first report, review gate, candidate PR end to end | this PR; HTE causal forest deferred |
-| 3 | Wait-time and driver-pay models with drift monitoring; uplift on an RCT | later |
-| 4 | Optional: Chicago, weather, interactive site | maybe |
+| Phase | Scope                                                                                        | State                               |
+| ----- | -------------------------------------------------------------------------------------------- | ----------------------------------- |
+| 1     | Config, ingest, validation suite, zone-hour panel, CI green                                  | done; 44 months in R2               |
+| 2     | Congestion-pricing analyses, diagnostics, first report, review gate, candidate PR end to end | this PR; HTE causal forest deferred |
+| 3     | Wait-time and driver-pay models with drift monitoring; uplift on an RCT                      | later                               |
+| 4     | Optional: Chicago, weather, interactive site                                                 | maybe                               |
 
 ## Phase 1 on real data
 
@@ -59,20 +59,20 @@ Two months were processed end to end on the standard GitHub Actions runner from 
 `phase-1/scaffold` branch, in runs 40607735699 and 40607914444. R2 was not configured for
 these runs, and the outputs were kept as workflow artifacts.
 
-| Month | Rows | Raw size | Wall time | Peak RSS | Validation | Schema | Panel | Sample |
-|---|---|---|---|---|---|---|---|---|
-| 2024-12 | 21,068,851 | 507 MB | 19 s | 2.3 GB | pass | hvfhv-2019 | 365,227 rows, 23 MB | 96,758 rows, 3.7 MB |
-| 2025-01 | 20,405,666 | 491 MB | 23 s | 2.2 GB | pass | hvfhv-2025-cbd | 364,630 rows, 23 MB | 96,774 rows, 3.7 MB |
+| Month   | Rows       | Raw size | Wall time | Peak RSS | Validation | Schema         | Panel               | Sample              |
+| ------- | ---------- | -------- | --------- | -------- | ---------- | -------------- | ------------------- | ------------------- |
+| 2024-12 | 21,068,851 | 507 MB   | 19 s      | 2.3 GB   | pass       | hvfhv-2019     | 365,227 rows, 23 MB | 96,758 rows, 3.7 MB |
+| 2025-01 | 20,405,666 | 491 MB   | 23 s      | 2.2 GB   | pass       | hvfhv-2025-cbd | 364,630 rows, 23 MB | 96,774 rows, 3.7 MB |
 
 Both runs stayed well inside the 10 GB DuckDB cap, so a 44-month backfill takes about 20
 minutes of runner time. At about 27 MB of derived output per month, the R2 footprint from
 January 2023 to date is about 1.2 GB, inside the 2 GB target. If that becomes a constraint
 later, rounding the panel's floats or trimming columns would halve it.
 
-The reviewer should know three things from these two months.
+These two months reveal three important limitations of the data:
 
 - In every month checked, 1.2% of trips have a pickup timestamp earlier than the request
-  timestamp, or 221,000 of 18.5 million trips in January 2023. This looks like a steady
+  timestamp; that is, 221,000 of 18.5 million trips in January 2023. This looks like a steady
   reporting quirk, and the affected trips are excluded from wait-time means. The owner
   decided that the check stays hard, with its own 5% limit
   (`max_pickup_before_request_share`), so that only a real break stops the run.
@@ -86,30 +86,30 @@ The reviewer should know three things from these two months.
 
 ## What runs every month
 
-1. Discover. The pipeline probes TLC's CDN for months not yet in the manifest, with one
+1. **Discover:** The pipeline probes TLC's CDN for months not yet in the manifest, with one
    HEAD request per month from the configured start month to today.
-2. Ingest. The month's parquet file, about 500–700 MB, is streamed to a transient cache,
+2. **Ingest:** The month's parquet file, about 500–700 MB, is streamed to a transient cache,
    and its SHA-256 is computed as it streams. Its size, hash, ETag, row count and column
    types are recorded in `manifest.json`. The raw file is deleted at the end of the job,
    since TLC is the archive.
-3. Validate. The schema is versioned by month, since `cbd_congestion_fee` first appears in
+3. **Validate:** The schema is versioned by month, since `cbd_congestion_fee` first appears in
    2025. The checks compare the row count with the trailing 12-month median and null rates
-   with bands built from history. They also check timestamp order and month membership,
-   fare and pay sanity, zone IDs against the lookup and licence codes against known bases.
-   A hard failure stops the run and opens a GitHub issue, while the validation report is
-   written as JSON and Markdown and attached to the candidate PR.
-4. Build. The pipeline builds two parquet outputs: a zone-hour panel by pickup zone × hour ×
+         with bands built from history. They also check timestamp order and month membership,
+         fare and pay sanity, zone IDs against the lookup and licence codes against known bases.
+         A hard failure stops the run and opens a GitHub issue, while the validation report is
+         written as JSON and Markdown and attached to the candidate PR.
+4. **Build: ** The pipeline builds two parquet outputs: a zone-hour panel by pickup zone × hour ×
    base, with trip counts, waits, fares, surcharges, driver pay, tip rate and shared-ride
    shares, and a fixed-seed, stratified trip-level sample with sampling weights.
-5. Record. A `run.json` file records the git SHA, the manifest hash, package versions and
+5. **Record: ** A `run.json` file records the git SHA, the manifest hash, package versions and
    the full config, and the derived outputs are mirrored to Cloudflare R2, within 2 GB in
    total.
-6. Analyze. The analyses run on the full panel and produce one `estimates.json` bundle plus
+6. **Analyze: ** The analyses run on the full panel and produce one `estimates.json` bundle plus
    figures. They include the synthetic control for the CBD, with the 2023 test window and
    placebo-in-space inference, and the three comparisons (prior year, synthetic control and
    pre-window). They also include zone-week event studies against two control groups, with
    pre-trend tests, and fake-date and fake-zone placebos.
-7. Report and open a candidate PR. `REPORTS/congestion_pricing.md` is rebuilt from the
+7. **Report and open a candidate PR:** `REPORTS/congestion_pricing.md` is rebuilt from the
    bundle, with a review dashboard that shows the validation table, the estimates side by
    side with the last approved release, and what changed. The PR `candidate: YYYY-MM`
    carries the report, the review record to fill in, the validation reports and the
@@ -138,8 +138,7 @@ Raw data never enters git or R2. Only derived outputs do.
 The owner, an economist, is the reviewer. Every candidate PR carries the validation
 reports, the estimates side by side with the last approved release, the placebo results and
 a plain-language list of what changed. It also links to a preview of the site built from the
-candidate, which is a Cloudflare Pages preview deployment marked "Not yet reviewed". The
-whole review can be done from a phone, and no step needs a shell or a Markdown editor.
+candidate, which is a Cloudflare Pages preview deployment marked "Not yet reviewed". The process:
 
 1. Read the preview site, or `REPORTS/congestion_pricing.md` on the candidate PR, starting
    with "What the reviewer should look at".
@@ -242,8 +241,6 @@ use of a coding agent.
 
 ## Owner decisions
 
-The following decisions are settled.
-
 - The data start in January 2023.
 - The licence is MIT.
 - The pickup-before-request check is hard, at 5%.
@@ -256,7 +253,7 @@ The following decisions are settled.
 - The R2 bucket and repository secrets are in place. The bucket secret may be named
   `R2_BUCKET` or `R2_BUCKET_NAME`, and the workflows accept either.
 
-These remain open:
+These decisions remain open:
 
 - Whether to drop airport trips. The default keeps them, and the setting is
   `ROUNDTRIP_EXCLUDE_AIRPORT_TRIPS`. The panel can only drop airport pickup zones, not

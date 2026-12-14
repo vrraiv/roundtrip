@@ -38,7 +38,7 @@ Agent-written code is validated in five ways.
 ### Anticipation window, November 14, 2024 to January 4, 2025
 
 Congestion pricing was announced on November 14, 2024, revived at $9, and took effect on
-January 5, 2025. Behaviour in between may already reflect the policy, so those weeks are
+January 5, 2025. Behaviour in between may already be influenced by the policy, so those weeks are
 neither a clean "before" nor a clean "after". The owner's design, set on October 27, 2026,
 builds a synthetic control for the CBD from zones outside it, fits it on the period before
 the announcement, and forecasts CBD outcomes over the window. The gap between the actual
@@ -91,9 +91,9 @@ The interval on the gap is the treated gap plus or minus 1.96 placebo-gap standa
 deviations, and the p-value is the rank of the CBD's post/pre RMSPE ratio.
 
 For trips, the counterfactual is the *step-adjusted seasonally anchored* design described
-below (owner decision 13, October 29, 2026). It is fitted the same way and read in the same
-form, and its placebos refit every donor under the same design. Waits and fares keep the
-simplex (decision 8).
+below (owner decision 13, October 29, 2026). It is fitted the same way and
+read like the placebo-in-spce inference refits, and its placebos refit every donor
+under the same design. Waits and fares keep the simplex (decision 8).
 
 ### The 2023 test
 
@@ -109,8 +109,7 @@ the untreated year that follows. The adopted design for each outcome is judged o
 forecast, which must be within 3% over the year and over its last quarter, and the results
 for the other designs are reported. Trained only to November 2023, the trips design cannot
 see the December 2023 break, so it fails this test for the reason the rolling-origin rule
-below allows for. The rule, not this test, selects the design, and the report says which
-one it was.
+below allows for. The rule, not this test, selects the design, and the report says so.
 
 ### Change-point test
 
@@ -135,7 +134,7 @@ Two *seasonally anchored* designs (owner decision, October 29, 2026) take the se
 the anchor. One adds to the simplex weights a calendar-month profile of the training
 residual over the last twelve training months, and a level over the last 90 days net of
 that profile. The other, the *step-adjusted* design, first nets out a level shift inside
-the training window when the change-point test prefers a step there, so that a break is not
+the training window when the change-point test finds a step there, so that a break is not
 read as seasonality. The shift is measured on calendar months seen on both sides of the
 break in different years, that is, the same-month difference, because within one year a
 step and a seasonal profile are not separable. With no such month, the step is left alone.
@@ -182,9 +181,9 @@ control group, with the true dates.
 
 ### Not yet done from the brief
 
-Two parts of the brief are not yet done: causal-forest heterogeneity with econml, and
+Two parts of the brief are not done yet: causal-forest heterogeneity with econml, and
 hour-of-day splits. Both need a zone-boundary distance covariate from the shapefile, and
-they belong to a follow-up once the owner has read the first report.
+they belong to a follow-up after the owner has read the first report.
 
 ## Data handling choices (phase 1)
 
@@ -210,4 +209,4 @@ they belong to a follow-up once the owner has read the first report.
   are recorded in the manifest so that drift is visible.
 - The trip sample is stratified by base × pickup borough × hour of day, with a fixed cap
   per stratum and a deterministic hash order, and it carries a sampling weight. Changing the
-  seed changes the sample, and nothing else does.
+  seed changes the sample; nothing else does.
