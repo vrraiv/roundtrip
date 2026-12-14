@@ -332,9 +332,9 @@ def finding_sentence(o: Outcome, rng: tuple[float, float] | None, d: dict[str, A
     ):
         s += (
             " The synthetic control, the one comparison tested on a year when nothing "
-            f"changed, puts it at {_pct(float(d['synth_effect_pct']))}%; it allows for a fall "
-            f"in the CBD's share of trips in {_month(d['break_week'])}, a year before the "
-            "charge."
+            f"changed, puts it at {_pct(float(d['synth_effect_pct']))}%. That comparison "
+            f"allows for a fall in the CBD's share of trips in {_month(d['break_week'])}, a "
+            "year before the charge."
         )
     if o.extra:
         s += " " + o.extra
@@ -474,11 +474,11 @@ def home_html(bundle: dict[str, Any]) -> str:
     w = bundle.get("windows", {})
     post = w.get("post", {})
     parts.append(
-        f'<p class="note">First year: {html.escape(str(post.get("start", "")))} to '
-        f"{html.escape(str(post.get('end', '')))}. Comparison zones: the rest of Manhattan "
-        "below 96th Street and the inner Brooklyn and Queens zones across the East River, "
-        "airports excluded. Three comparisons are shown because they rest on different "
-        "assumptions; the range across them is the honest summary.</p>"
+        f'<p class="note">The first year runs from {html.escape(str(post.get("start", "")))} '
+        f"to {html.escape(str(post.get('end', '')))}. The comparison zones are the rest of "
+        "Manhattan below 96th Street and the inner Brooklyn and Queens zones across the East "
+        "River, with the airports excluded. Three comparisons are shown because they rest on "
+        "different assumptions; the range across them is the honest summary.</p>"
     )
     parts.append(
         '<p class="links"><a href="method.html">How we measure it</a>'
@@ -603,7 +603,8 @@ def _trust_html(d: dict[str, Any] | None) -> str:
             + (
                 "The comparison passes."
                 if rule["passes"]
-                else "The comparison does not pass; read its estimate as indicative only."
+                else "The comparison does not pass, so its estimate should be read as "
+                "indicative only."
             )
             + "</p>"
         )
@@ -614,7 +615,7 @@ def _trust_html(d: dict[str, Any] | None) -> str:
                 "The comparison passes."
                 if d["passes"]
                 else "No model passes, so part of the first-year gap may be drift that "
-                "predates the charge; the estimates above should be read as an upper bound on "
+                "predates the charge. The estimates above should be read as an upper bound on "
                 "the policy's effect in this direction."
             )
             + "</p>"
@@ -704,8 +705,9 @@ def releases_html(
     monthly = {r.stem: r for r in records if r.monthly}
     parts = [
         "<h1>Releases</h1>",
-        "<p>One row per reviewed run. A release replaces the front page; earlier releases "
-        "stay at their own address so a number cited by month keeps resolving.</p>",
+        "<p>The table has one row per reviewed run. Each release replaces the front page, "
+        "while earlier releases stay at their own address so that a number cited by month "
+        "keeps resolving.</p>",
         '<div class="table-wrap"><table><thead><tr><th>Release</th><th>Decision</th>'
         "<th>Reviewer</th><th>Date</th><th>Data through</th><th>Run</th><th>Notes</th></tr>"
         "</thead><tbody>",
@@ -733,8 +735,8 @@ def releases_html(
     if adhoc:
         parts += [
             "<h2>Other reviews</h2>",
-            "<p>Decisions taken between releases, recorded the same way as a monthly review "
-            "and kept in the repository with the code they changed.</p>",
+            "<p>These are decisions taken between releases. They are recorded the same way as "
+            "a monthly review and kept in the repository with the code they changed.</p>",
             '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Review</th>'
             "<th>Reviewer</th><th>Summary</th></tr></thead><tbody>",
         ]
@@ -758,8 +760,8 @@ def releases_html(
         "<h2>Citing a release</h2>",
         f"<p>roundtrip, release {html.escape(str(latest_month(index)))}, estimates bundle at "
         f'git <code>{html.escape(sha)}</code>, <a href="{html.escape(repo_url)}">'
-        f"{html.escape(repo_url)}</a>. Licence: MIT for the code; the TLC data carry their "
-        "own terms.</p>",
+        f"{html.escape(repo_url)}</a>. The code is under the MIT licence. The TLC data carry "
+        "their own terms.</p>",
     ]
     return "\n".join(parts)
 
