@@ -92,7 +92,7 @@ deviations, and the p-value is the rank of the CBD's post/pre RMSPE ratio.
 
 For trips, the counterfactual is the *step-adjusted seasonally anchored* design described
 below (owner decision 13, October 29, 2026). It is fitted the same way and
-read like the placebo-in-spce inference refits, and its placebos refit every donor
+read like the placebo-in-space inference refits, and its placebos refit every donor
 under the same design. Waits and fares keep the simplex (decision 8).
 
 ### The 2023 test

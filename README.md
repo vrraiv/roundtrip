@@ -94,17 +94,17 @@ These two months reveal three important limitations of the data:
    since TLC is the archive.
 3. **Validate:** The schema is versioned by month, since `cbd_congestion_fee` first appears in
    2025. The checks compare the row count with the trailing 12-month median and null rates
-         with bands built from history. They also check timestamp order and month membership,
-         fare and pay sanity, zone IDs against the lookup and licence codes against known bases.
-         A hard failure stops the run and opens a GitHub issue, while the validation report is
-         written as JSON and Markdown and attached to the candidate PR.
-4. **Build: ** The pipeline builds two parquet outputs: a zone-hour panel by pickup zone × hour ×
+   with bands built from history. They also check timestamp order and month membership,
+   fare and pay sanity, zone IDs against the lookup and licence codes against known bases.
+   A hard failure stops the run and opens a GitHub issue, while the validation report is
+   written as JSON and Markdown and attached to the candidate PR.
+4. **Build:** The pipeline builds two parquet outputs: a zone-hour panel by pickup zone × hour ×
    base, with trip counts, waits, fares, surcharges, driver pay, tip rate and shared-ride
    shares, and a fixed-seed, stratified trip-level sample with sampling weights.
-5. **Record: ** A `run.json` file records the git SHA, the manifest hash, package versions and
+5. **Record:** A `run.json` file records the git SHA, the manifest hash, package versions and
    the full config, and the derived outputs are mirrored to Cloudflare R2, within 2 GB in
    total.
-6. **Analyze: ** The analyses run on the full panel and produce one `estimates.json` bundle plus
+6. **Analyze:** The analyses run on the full panel and produce one `estimates.json` bundle plus
    figures. They include the synthetic control for the CBD, with the 2023 test window and
    placebo-in-space inference, and the three comparisons (prior year, synthetic control and
    pre-window). They also include zone-week event studies against two control groups, with
